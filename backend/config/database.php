@@ -1,0 +1,42 @@
+<?php
+
+class Database {
+
+    private $host = "localhost";
+    private $db_name = "takaenda_db";
+    private $username = "root";
+    private $password = "";
+
+    public $conn;
+
+    public function connect() {
+
+        $this->conn = null;
+
+        try {
+            $this->conn = new mysqli(
+                $this->host,
+                $this->username,
+                $this->password,
+                $this->db_name
+            );
+
+            if ($this->conn->connect_error) {
+                die(json_encode([
+                    "status" => "error",
+                    "message" => "DB connection failed: " . $this->conn->connect_error
+                ]));
+            }
+
+            $this->conn->set_charset("utf8mb4");
+
+        } catch (Exception $e) {
+            echo json_encode([
+                "status" => "error",
+                "message" => "Database connection failed"
+            ]);
+        }
+
+        return $this->conn;
+    }
+}
